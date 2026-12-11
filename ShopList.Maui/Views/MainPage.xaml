@@ -11,7 +11,7 @@
         
     <Grid>
         <CollectionView
-            Margin="6"
+            Margin="8"
             BackgroundColor="Beige"
             EmptyView="Aun no hay elementos en la lista"
             ItemsSource="{Binding Items}">
@@ -22,22 +22,33 @@
 
                     <Border
                         Stroke="DarkGray"
-                        StrokeThickness="1"
+                        StrokeDashArray="1"
                         Padding="8,0">
                         <Grid
                             ColumnDefinitions="3*,*,Auto">
+                            
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding 
+                                                Path= Binding.Context.ShowItemDetailFormCommand,
+                                                Source={RelativeSource Mode=FindAncestor, AncestorType={x:Type CollectionView}}}"
+                                    CommandParameter="{Binding}"/>
+                            </Grid.GestureRecognizers>
+                            
                             <Label
                                 Grid.Column="0"
-                                Text="{Binding Nombre}" />
+                                Text="{Binding Nombre}" 
+                                VerticalOptions="Center"/>
                             <Label
                                 Grid.Column="1"
-                                Text="{Binding Cantidad}" />
+                                Text="{Binding Cantidad}" 
+                                VerticalOptions="Center"/>
                             <HorizontalStackLayout
                                 Grid.Column="2">
                                 <CheckBox
                                     IsChecked="{Binding Comprado}" />
                                 <Label
-                                    Grid.Column="3"
+                                    VerticalOptions="Center"
                                     Text="{Binding Comprado}" />
                             </HorizontalStackLayout>
                         </Grid>
@@ -49,7 +60,7 @@
         </CollectionView>
         <Button
             Text="+"
-            Command="{Binding ShowNewItemFormCommand}"
+            Command="{Binding Path=ShowNewItemFormCommand }"
             WidthRequest="56"
             HeightRequest="56"
             FontSize="24"
